@@ -1,0 +1,43 @@
+{
+  "name": "pi-cjk-markdown-fix",
+  "version": "0.1.0",
+  "description": "Display-only Pi extension that repairs malformed CJK Markdown emphasis boundaries.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ythx-101/pi-cjk-markdown-fix.git"
+  },
+  "homepage": "https://github.com/ythx-101/pi-cjk-markdown-fix#readme",
+  "bugs": {
+    "url": "https://github.com/ythx-101/pi-cjk-markdown-fix/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "markdown",
+    "cjk"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test --experimental-strip-types transform.test.ts render.test.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-tui": "0.84.2"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
