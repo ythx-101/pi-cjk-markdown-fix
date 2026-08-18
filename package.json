@@ -21,6 +21,14 @@
   "engines": {
     "node": ">=22.19.0"
   },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "index.ts",
+    "render.test.ts",
+    "transform.test.ts",
+    "transform.ts"
+  ],
   "scripts": {
     "test": "node --test --experimental-strip-types transform.test.ts render.test.ts"
   },
