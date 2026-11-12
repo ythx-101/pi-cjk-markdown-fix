@@ -16,7 +16,14 @@
     "pi-package",
     "pi-extension",
     "markdown",
-    "cjk"
+    "cjk",
+    "pi-coding-agent",
+    "chinese",
+    "japanese",
+    "korean",
+    "emphasis",
+    "commonmark",
+    "terminal"
   ],
   "engines": {
     "node": ">=22.19.0"

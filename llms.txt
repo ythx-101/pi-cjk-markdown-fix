@@ -1,0 +1,46 @@
+# pi-cjk-markdown-fix
+
+> An extension for the Pi coding agent that fixes bold/italic text showing raw `**`, `__`, `*` or `_` markers in Chinese, Japanese and Korean replies, by moving full-width punctuation outside the closing delimiter at display time only. 中文：修复 Pi 中 CJK 加粗/斜体显示原始星号的问题，仅作用于显示层。
+
+## Symptom
+
+Before (raw markers shown in the Pi terminal):
+
+```markdown
+**没有改动任何设置。**所有内容保持不变。
+```
+
+After (what the extension displays):
+
+```markdown
+**没有改动任何设置**。所有内容保持不变。
+```
+
+Cause: under CommonMark, a closing delimiter preceded by punctuation and followed immediately by a non-whitespace, non-punctuation character (such as a Han character) is not right-flanking, so emphasis cannot close.
+
+## Install, try, uninstall
+
+- Install: `pi install git:github.com/ythx-101/pi-cjk-markdown-fix`, then `/reload` or restart Pi.
+- Try for one run: `pi -e git:github.com/ythx-101/pi-cjk-markdown-fix`
+- Uninstall: `pi remove git:github.com/ythx-101/pi-cjk-markdown-fix`
+- If you manually copied the extension into `~/.pi/agent/extensions/`, remove that copy first to avoid double registration.
+
+## Scope
+
+- Delimiters: `**`, `__`, `*`, `_`, `***`, `___`.
+- Moves only `。！？；：，、…` plus supported full-width trailing closers, when the delimiter is immediately followed by Han, Hiragana, Katakana, or Hangul text.
+- Runs only on finalized, non-streaming assistant messages.
+- Preserves fenced, inline, and indented code, escaped delimiters, and line endings.
+
+## Does not
+
+- Change session data or model context (display-only).
+- Act as a general Markdown parser.
+- Handle ASCII punctuation, non-CJK followers, or links.
+- Process user messages, assistant thinking, or streaming messages.
+
+## Links
+
+- [README](https://github.com/ythx-101/pi-cjk-markdown-fix#readme)
+- [Pi coding agent](https://github.com/earendil-works/pi)
+- [CommonMark emphasis rules](https://spec.commonmark.org/0.31.2/#emphasis-and-strong-emphasis)
